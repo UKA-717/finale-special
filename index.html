@@ -22,6 +22,47 @@
   li { display:flex; justify-content:space-between; align-items:baseline; padding:9px 4px; border-bottom:1px solid rgba(232,190,120,.14); font-size:15px; }
   li a { color:#e8be78; text-decoration:none; font-size:12px; letter-spacing:.2em; }
   footer { text-align:center; font-size:11px; color:#6f695c; margin-top:80px; letter-spacing:.15em; }
+
+  /* opening + scroll animation */
+  @keyframes rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  @keyframes ruleX { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  .jacket { animation:rise 1.6s ease both; }
+  h1 { animation:fade 1.6s ease .6s both; }
+  .rule { transform-origin:center; animation:ruleX 1.6s ease .9s both; }
+  .thanks { animation:fade 1.6s ease 1.1s both; }
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity 1.1s ease, transform 1.1s ease; }
+  .reveal.show { opacity:1; transform:translateY(0); }
+  /* gold glow hover/tap */
+  .btn, li a, .lyr-btn { transition:color .45s ease, border-color .45s ease, box-shadow .45s ease, background .45s ease, text-shadow .45s ease; }
+  .btn:hover, .btn:active { border-color:#e8be78; color:#ffe9bd; background:rgba(232,190,120,.07);
+    box-shadow:0 0 24px rgba(232,190,120,.28), inset 0 0 18px rgba(232,190,120,.10); text-shadow:0 0 12px rgba(232,190,120,.6); }
+  li a:hover, li a:active { color:#ffe9bd; text-shadow:0 0 14px rgba(232,190,120,.85); }
+  .lyr-btn { background:none; border:1px solid rgba(232,190,120,.35); color:#c8beaa; font-family:inherit;
+    font-size:10px; letter-spacing:.22em; padding:4px 10px 4px 12px; border-radius:999px; cursor:pointer; margin-left:14px; }
+  .lyr-btn:hover, .lyr-btn:active { border-color:#e8be78; color:#ffe9bd;
+    box-shadow:0 0 16px rgba(232,190,120,.35); text-shadow:0 0 10px rgba(232,190,120,.6); }
+  li .acts { display:flex; align-items:center; }
+  /* lyrics modal */
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.78); backdrop-filter:blur(3px);
+    opacity:0; pointer-events:none; transition:opacity .45s ease; z-index:10; }
+  .modal-bg.open { opacity:1; pointer-events:auto; }
+  .modal { position:fixed; left:50%; top:50%; width:min(560px, calc(100vw - 40px)); max-height:82vh; overflow-y:auto;
+    transform:translate(-50%,-46%); opacity:0; pointer-events:none; z-index:11;
+    background:#101010; border:1px solid rgba(232,190,120,.4); padding:40px 34px 34px;
+    box-shadow:0 30px 90px rgba(0,0,0,.85), 0 0 40px rgba(232,190,120,.12);
+    transition:opacity .45s ease, transform .45s ease; }
+  .modal.open { opacity:1; pointer-events:auto; transform:translate(-50%,-50%); }
+  .modal h3 { font-size:17px; letter-spacing:.15em; font-weight:600; border-bottom:1px solid #3a362c; padding-bottom:12px; margin-bottom:8px; }
+  .modal .m-credit { color:#8f887a; font-size:12px; letter-spacing:.1em; margin-bottom:20px; }
+  .modal .m-lyric { white-space:pre-wrap; font-size:15px; line-height:2.1; }
+  .modal-close { position:absolute; top:10px; right:14px; background:none; border:none; color:#c8beaa;
+    font-size:22px; cursor:pointer; line-height:1; padding:6px; transition:color .3s ease, text-shadow .3s ease; }
+  .modal-close:hover { color:#ffe9bd; text-shadow:0 0 12px rgba(232,190,120,.8); }
+  @media (prefers-reduced-motion: reduce) {
+    .jacket,h1,.rule,.thanks { animation:none; }
+    .reveal { opacity:1; transform:none; transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -31,29 +72,64 @@
   <div class="rule"></div>
   <p class="thanks">お買い上げありがとうございます。<br>歌詞・音源・ティザー映像はこちらからどうぞ。</p>
 
-  <h2>LYRICS</h2>
-  <a class="btn" href="https://uka-717.github.io/finale-lyrics/">歌詞を見る</a>
+  <h2 class="reveal">LYRICS</h2>
+  <a class="btn reveal" href="https://uka-717.github.io/finale-lyrics/">歌詞を見る</a>
 
-  <h2>DOWNLOAD</h2>
+  <h2 class="reveal">DOWNLOAD</h2>
   <!-- マスタリング完了後、MP3をアップロードしてリンクを有効化する -->
-  <ol>
-    <li><span>1. 羽化</span><a href="#">MP3</a></li>
-    <li><span>2. ドッペルダンサー</span><a href="#">MP3</a></li>
-    <li><span>3. ブルーライラック(Remix)</span><a href="#">MP3</a></li>
-    <li><span>4. ブラフマーズ</span><a href="#">MP3</a></li>
-    <li><span>5. Lontano(VOCALOIDver)</span><a href="#">MP3</a></li>
-    <li><span>6. フェルマータ</span><a href="#">MP3</a></li>
-    <li><span>7. Veil</span><a href="#">MP3</a></li>
-    <li><span>8. Face.</span><a href="#">MP3</a></li>
-    <li><span>9. Finale</span><a href="#">MP3</a></li>
+  <ol class="reveal">
+    <li><span>1. 羽化</span><span class="acts"><button class="lyr-btn" data-track="0">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>2. ドッペルダンサー</span><span class="acts"><button class="lyr-btn" data-track="1">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>3. ブルーライラック(Remix)</span><span class="acts"><button class="lyr-btn" data-track="2">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>4. ブラフマーズ</span><span class="acts"><button class="lyr-btn" data-track="3">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>5. Lontano(VOCALOIDver)</span><span class="acts"><button class="lyr-btn" data-track="4">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>6. フェルマータ</span><span class="acts"><button class="lyr-btn" data-track="5">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>7. Veil</span><span class="acts"><button class="lyr-btn" data-track="6">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>8. Face.</span><span class="acts"><button class="lyr-btn" data-track="7">LYRICS</button><a href="#">MP3</a></span></li>
+    <li><span>9. Finale</span><span class="acts"><button class="lyr-btn" data-track="8">LYRICS</button><a href="#">MP3</a></span></li>
   </ol>
-  <p class="note">MP3 320kbps</p>
+  <p class="note reveal">MP3 320kbps</p>
 
-  <h2>TEASER</h2>
+  <h2 class="reveal">TEASER</h2>
   <!-- ティザー公開後、YouTube埋め込みiframeに差し替える -->
-  <div class="teaser">COMING SOON</div>
+  <div class="teaser reveal">COMING SOON</div>
 
   <footer>© 2026 UKA</footer>
 </div>
+
+<div class="modal-bg" id="modalBg"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
+  <h3 id="modalTitle"></h3>
+  <p class="m-credit" id="modalCredit"></p>
+  <p class="m-lyric" id="modalLyric"></p>
+</div>
+<script>
+  const LYRICS = [{"title": "羽化", "credit": "", "lyric": "目覚めて現る 数節のエレジー\nいつか消えてしまうのだろう 罅の中で\n\n嗚呼\n哀れな残痕 宙を舞っている\n手探りで描いた 才気中枢の言葉達\nけったいな音を重ねても 歪む値打ちの向こうへ\n\n一輪一輪枯れ落ち 消えてく\n虚しさと言うには狂わしい\n\n奥底で響く 数節のエレジー\n間違いと言えたなら 愛おしい？\n鳴り響き止まぬ 錆びついたWill to live\nいつか消えてしまうのだろう 罅の中で\n\n孤独を映した まっさらな愛\nどこにも居ないんだ この醜態を見つめてる歓声\n\n溶けて混ざり合う 数節のエレジー\n間違いと言わせるな この羽を\n一途であれない 渇き続ける\n満たす器すらも捨てて 罅の先へ\n\n灰を飲み込んで それを手に掛けて\n腐り切った毒を吐いた\n「喉を過ぎるまで」魔法のような戯言\nイドに届くまで ショーに喝采を\n黒く澄んだ名を抱いて\n動けない託された殻を捨てて"}, {"title": "ドッペルダンサー", "credit": "", "lyric": "彩を描いた夢を見たい 目もくれずらったった\n病んだように歪んでいた 僕だけの観覧ショー\n\n解を成した姿に 思わず手放した\n重なった思いは 踊りを掻き乱す\n腐り果てた劣等感へ\n\n愛していた肖像像には 深い深い傷が付いた\nファンタジーの平行線まで 深く深く手を伸ばして\n飛んで行った前頭葉には 辛い辛い “自”が残った\n近付いた高揚感まで力と化し 「貴方になるから」\n\n正体なんて無いだろう？ ここは感傷的なダンスホール\n皆がこぞって鳴らすナースコールで 成れの果てをも探してる\n想像通りのダイスロール これは避けようの無い負けイベント\n砕け散った憧れ依存症 自業自得だろ、ただ無惨な心\n\n生を詠んだあの日で バッドエンドは輝く\n捨て去った想いの 重さはいつの日か\n腐り果てた劣等感へ 腐り果てた劣等感へ\n腐り果てた劣等感は ナイフへと手を伸ばした\n\n愛している翼だけ この体に生えてないな\nリアリティーの方向性はNo 遠く遠く投げ飛ばした\n感じ取った404には 少しばかり目が眩んだ\n蝕んだ姿から 痛々しい執念を感じて\n\n振り向いた入場口は 崩れ落ちた残骸だった\nそんなダンスを真似ていた ゆらりゆらり疲れ果てて\n置いて行った重要性から 逃げ切るまで眠れないな\nこんな僕に貴方からくれた言葉 未来へ懺悔を\n\n愛していた肖像像には 深い深い傷が付いた\nファンタジーの平行線まで 深く深く手を伸ばして\n飛んで行った前頭葉には かけがえない “自”が残った\n遠ざかった貴方の解 それでも良い、翼があるから"}, {"title": "ブルーライラック(Remix)", "credit": "Guitar：しぐれ", "lyric": "失った青いライラック そのかけらを\n僕はちぎり取り笑う\nあの時枯れた そんな愚行が\nそれくらいなら 良いだろう？\n\n青かった僕らへ ご招待\n咲く事は 次の道へと相付ける\n簡単な嘘と 幸運が\n去る事を否定すると思ってた だから\n\n引き裂いて閉じ籠って 種をとって\n「前を向いて」 置いて行った それだけしか見えないよ\n最高の檻へと いない、ない、ライ\n\n失った青いライラック そのかけらを\n僕はちぎり取り笑う\nあの時枯れた そんな愚行が\nそれくらいなら 良いだろう？\nなあ？\n\n赤かった僕らへ後始末\n撒く事は、終わる為だけのご招待\n単純な防衛本能が返り咲く憧れを模索し続ける\nならば\n\n引き裂いて閉じ籠った一過さえも\n「前を向いて」そうしたら造花にしか見えないよ\n最低な檻へといない、ない、ライ\n\n失った青いライラック そのかけらを\n僕はちぎり取り笑う\nあの時枯れた そんな愚行は\nどこへ向ければ 良いだろう？\n\nそれは何故全く見つからないんだろう\n果てし無く分からないんだ\nなのに忘れる事すら叶わない\nから、なら\n\n失った青いライラックそのかけらを僕は探し続けてる\n赤い真実なんて心はどこに捨てれば良いだろう？\n\n今もくだらないそんな嘘を\n並べ色を付けるの？\n戻れないそれは今も変わらない、手放したく無いここを\nやっと照らせた心"}, {"title": "ブラフマーズ", "credit": "Lyric：本野兎", "lyric": "逃げ込んで、転げた先で出会ったストーリー\n僕はただ、生きているのかわからなくて\nこんな世界いっそ 壊してしまえれば爽快で\nそんな僕にきっと 世界は中指を立てていた\n\nから回ってばかりの僕らに 生きる意味は\nどこにも見つけられなくたって 痛くて\n苦しくて逃げ出して 誰か僕を助けてよって ねぇ\n\n変わるべきは世界ですか？\n変えるべきは僕ですか？\n梵天世界、壊し方を 探すために\nそよ風が吹く部屋の中 煌めく君の瞳には\nただ、世界を映した。\n\n世界なんて、変わってしまえと願ったストーリー\n僕はまた、こんな自分から目を逸らして\nそんなことじゃ世界、変わらないって知っていたのに\nこんなことじゃ僕は、何も変われないままでした\n\n変わることから逃げた 僕らに 怨嗟の声は\nいつまでも付き纏って キツくて\n苦しくても逃げ出せなくて 世界はまた壊れていって\n\n変えるべきは世界ですか？\n書き換えるべきは世界なんだ\n梵天世界、壊し方は もうないんだ\n救い求める箱の中 濁った君の瞳には\nもう 届かないんだ\n\n変えるべきは僕なんだ\n変えてやるのは僕なんだ\n梵天世界、壊し方を見つけるから\n変わり始める僕らは 天に伸ばした腕の中\nには 世界を捉えた\n\n変わるべきは世界ですか？\n変えるべきは僕ですか？\n梵天世界、壊し方を 探すために\nそよ風が吹く部屋の中 煌めく君の瞳には\nただ、世界を映した。"}, {"title": "Lontano(VOCALOIDver)", "credit": "", "lyric": "その感覚は星の様で 近づいても届き得ない\n遠退いても 離れ得ない 深く沈んでいようとも\n受け取った感動も過ぎ去って\nただ間違う波に身を任せた 滲む視床\n\n泳ぎ出す気力でさえも溶けて行く\n呼吸する事さえ出来やしないのか\n\n溢れ出す 胸の内に残る徒労\n挙句 逃げる事も避けて行く\n叫べた先に何があるのか\nいつか取って描いた 脳を照らす微電流よ\n海の底へ\n\n暗がりが溶けて映る 水面すら崩れている\n空の色合いまでも失くして行く 記憶の最奥で\n\n夢を見た あの頃はもう映らないけど\nそれでもこの目は開けていたいから\n\n閉ざされた理想の身に手を向けて\n見えぬ 星ばかりを数えてさ\nうつろう先に何があるのか\nいつか取って咲いた 脳を照らす微電流よ\n\n溢れ出す 胸の内に残る徒労\n挙句 逃げる事も避けて行く\n叫べた先に何があるのか\nいつかとって描いた 脳を照らす微電流よ\n海の底へ"}, {"title": "フェルマータ", "credit": "", "lyric": "三寒×温を感じ取る背後 着飾って酸化する永劫\n心情感を消し去る実行 飲み込んで吐き出す信号\n感傷まで拉げた意味を 噛み切って消化する臨床\n感情まで隠した罅を 漂って情を装ったLie make\n\n光芒が落ちる 模った回想\n愛も痛みも置き去って\n\n何回針路を正す 正当製の毒\n間違いだと分かっていたIrony\nこじ開けられ尚 書いた\n前路を壊す 線状製の過去\n正しさなど要らないんだ本当は\n息継ぎの出来ない Ballade\n\nディセントをなぞった 僕が欲しかったのか\n絶えずディセプションをなぞった 僕が欲しかったのは\nディセントをなぞった 君が呉れた物は\nどれ一つ枯れず 強く輝いていた\n\n何回針路を正す 正当製の毒\n間違いだと分かっていたIrony\nこじ開けられ尚 書いた\n前路を壊す 線状製の過去\n正しさなど要らないんだ本当は\n息継ぎの出来ない Ballade\n\n後悔までもが 燃え尽きた\n君の元へ逝く 心を求めて\n形を"}, {"title": "Veil", "credit": "", "lyric": "Bled For Love エラーだけが旋回\nBled For Love 鼓動さえも全て\nBled For Love 刻まれた展開\n零れ落ち行く その最後に\n\n枯れたあなたの 一生から\n歌で騙る 感情才憂い\n明かす心は 装置へと化す\n飾る光で 飽和して\n\nBled For Love エラーだけが旋回\nBled For Love 鼓動さえも全て\nBled For Love 刻まれた展開\n零れ落ち行く その最後に\nBled For Love 絆された情愛\nBled For Love 未来だけを見せた\nBled For Love 視界までも狭隘\n絶えず壊れる 琴線なら\n\n止んだ声から 夢を見る\n遠い姿は 選ぶ時すら\n願うから\n\n何千回その顔を歪めれば あなたのせいだと言えるのか\n何万回惰性すらも繰り返す 執念なんてもう捨てれば良い\n何千回その愛を求めれば あなたは応えてくれるのか\n何万回与え渡す隈々に 気付いたってもう遅いから\n\nBleed For My エラーさえも崩壊\nBled For Love 鼓動さえも止めて\nBled For Love 刻ませた展開\n零れ消え行く その最期に\nBled For Love 絆された情愛\nBled For Love この時を見せた\nBled For Love 視界までも狭隘\n絶えず壊れた 琴線はもう\n\n止んだ雨から 夢を見た\nここに居るよ 叶う時すら\n願うから"}, {"title": "Face.", "credit": "", "lyric": "散々な 遊覧線上\n聞いてくれ 再演声を\n退廃した 体裁さえも\nどれもこれも ぶっ壊して\n\n矯正音 人生点鐘\n再更新 転換テンション\n退廃した 展開さえも\nどれもこれも 飲み込んだ\n瞬間\n\n何枚と得る姿に\nLie side 巡る形成信号\n何枚被る姿は\nRight side 見せかけなんだ\n\nさあ\n熱情も 愛情も劈いて\n肝胆を無様に吐き捨てた\n冷情も哀情も雄弁に\n曖昧なアパシーを身に付けた\n丁重に扱う本質も ぞんざいに映れば偽物に？\n絡まって最後に抱くのは 燦爛と輝く為に笑う\n\n衝動心 人生緩衝\n再更新 転換テンション\n歓待感 展開さえも\n澄んだようには感じないんだ\n\nそうさ\n何枚と得る姿に\nLie side 響く存在警報\n何枚被る姿は\nRight side あなたはだあれ？\n\n嗚呼\n熱情の 愛情の最奥に\n淡々と抑えた手が触れて\n冷情も 哀情も雄弁に\n曖昧なアパシーと相容れて\n丁重に扱う役柄も 撞着さえ全てが私だろ？\n絡まって最後に抱くのは 燦爛と輝く為に謳う\n\n散々な遊覧線上\n完成した再演声と\n退廃した体裁さえも\n握りしめて生きてこうぜ"}, {"title": "Finale", "credit": "", "lyric": "つまんねえ通りを宙に描いて 理想論ばっかを消化して行く\n機嫌取りさえもう嫌になっている「俯いたって何もなんないよ(笑)」\n焦れったい行為を善と知って 希望論なんかを謳歌している\n自分さえどうも捉えていないようで\n\n霧を撒いて眩む視界 未然のショーを愛しても\n降り注ぐ迫る音色で 狂わせて\n\nもう腐った貴方に花束を 一輪一輪届く時まで\n腐った私に祝福を 淡く脆く\n感じてた日々よ\n\n熟れて行く最後に 夢見る愚かさも\n妄想さえ苦く成って 顛末を謳うと思っていた\n汚れていても 変わらぬ寂しさよ\n想像さえ追いつかない gray焦燥感\n\n誓う言葉を まっさらに染めてよ\n夜を続けても 変わりはしない\n響くcall cry容態 切り捨てたのは…\n狂わせて さあ\n\nもう腐った貴方に花束を 一輪一輪届く時まで\n腐った私に祝福を 荒く脆く\n感じてた日々よ\n\nもう腐った貴方に花束を 一輪一輪届く時まで\n腐った私に祝福を 赤く脆く\n感じてた日々よ\n\nもう腐った貴方に花束を 一輪一輪届く時まで\n腐った私に祝福を 淡く脆く\n感じてた日々よ\n\nもう腐った貴方に花束を 一輪一輪届く時まで\n腐った私に祝福を 甘く脆く\n感じてた日々よ"}];
+  const bg = document.getElementById('modalBg'), modal = document.getElementById('modal');
+  function openModal(i) {
+    const d = LYRICS[i];
+    document.getElementById('modalTitle').textContent = d.title;
+    const c = document.getElementById('modalCredit');
+    c.textContent = d.credit; c.style.display = d.credit ? '' : 'none';
+    document.getElementById('modalLyric').textContent = d.lyric;
+    modal.scrollTop = 0;
+    bg.classList.add('open'); modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    bg.classList.remove('open'); modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.lyr-btn').forEach(b =>
+    b.addEventListener('click', () => openModal(+b.dataset.track)));
+  bg.addEventListener('click', closeModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
